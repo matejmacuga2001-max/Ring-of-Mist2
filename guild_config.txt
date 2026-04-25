@@ -1,0 +1,549 @@
+#Made by SymbuS. Inspired by the work of Mediatus and Acclamator.
+#If you want a category to be disabled add "#" to the line of the category.
+#Message me on discord if you have questions. Nickname: .symbus
+
+#-------------------------------------------------------------------------------------------#
+#                                GLOBAL SCRIPT CONFIGURATION                                #
+#                        (DON'T CHANGE UNLESS YOU KNOW WHAT YOU'RE DOING)                   #
+#-------------------------------------------------------------------------------------------#
+#-------------------------------------------------------------------------------------------#
+#                                GLOBAL SCRIPT CONFIGURATION                                #
+#-------------------------------------------------------------------------------------------#
+
+# Povolí interaktivní řazení kliknutím na hlavičku
+sortable on
+
+# Přidá vyhledávací pole (filtr), aby mohli hledat podle jména
+filter on
+
+# Zvýrazní řádek, na který uživatel najede myší
+hover on
+
+# Statistics [on/off]
+statistics off
+#Statistics [on/off]
+statistics off
+
+#Difference [on/off]
+difference on
+
+#Show thin lines [on/off]
+lined on
+
+#Outdated [on/off]
+outdated on
+
+#Table personalization
+theme dark
+difference brackets on
+font 100%
+
+#Setting Maximum and Minimum Values in the 'Level' Column of a Table Using Mapping
+table set maxLevel as max(map(this, Level))
+table set minLevel as min(map(this, Level))
+table set maxPower as max(map(this, Power))
+table set minPower as min(map(this, Power))
+table set maxRunes as max(map(this, Runes))
+table set minRunes as min(map(this, Runes))
+table set maxGem Mine as max(map(this, Gem Mine))
+table set minGem Mine as min(map(this, Gem Mine))
+table set maxPortal as max(map(this, Portal))
+table set minPortal as min(map(this, Portal))
+table set maxPet as max(map(this, Attribute Pet + Constitution Pet))
+table set minPet as min(map(this, Attribute Pet + Constitution Pet))
+table set maxTotal as max(map(this, Attribute + Constitution))
+table set minTotal as min(map(this, Attribute + Constitution))
+table set maxAlbum as max(map(this, Album))
+table set minAlbum as min(map(this, Album))
+table set maxRank as max(map(this, Rank))
+table set minRank as min(map(this, Rank))
+table set maxHonor as max(map(this, Honor))
+table set minHonor as min(map(this, Honor))
+
+
+#Colors
+const green 4B8C40       # Głęboki, nasycony zielony
+const orange E67A2D      # Ciepły, stonowany pomarańczowy
+const red D44D4D         # Głęboki, subtelny czerwony
+const purple 8E3A5A      # Jasny, nasycony fiolet
+const yellow F1C40F      # Ciepły, stonowany żółty
+const blue 2980B9        # Głęboki, nasycony niebieski
+const air 34495E         # Chłodny, stonowany odcień szarości
+const pink E91E63        # Nasycony, subtelny różowy
+const navy 2C3E50        # Głęboki, stonowany granat
+const aqua 16A085        # Nasycony odcień turkusu
+const gold F39C12        # Stonowane złoto
+const beige 9B7F58       # Ciepły beż
+const soft_green 45B39D   # Ciepła, ale stonowana zieleń
+const soft_red D97C6A     # Subtelny, ciepły czerwony
+const soft_yellow F39C12  # Ciepły, nasycony żółty
+const soft_orange E67E22  # Ciepły, ale nie agresywny pomarańczowy
+const soft_purple 9B59B6  # Głęboki, nasycony fiolet
+const soft_green 45B39D   # Stonowana zieleń
+const soft_purple 8E44AD  # Jaśniejszy, stonowany fiolet
+const soft_blue 3498DB    # Głęboki, nasycony niebieski
+const light_red E74C3C    # Ciepły, ale nie agresywny czerwony
+const light_purple 9B59B6 # Subtelny, nasycony fiolet
+const light_yellow F1C40F # Ciepły żółty, dobrze kontrastujący
+const navy_green 27AE60   # Głęboka zieleń
+const dark_green 1D4D31   # Stonowana, ciemniejsza zieleń
+const dark_blue 2C3E50    # Głęboki, ciemny niebieski
+const pale_red F39C12     # Subtelny, nasycony czerwony
+const red_pink E74C3C     # Ciepły, stonowany różowy
+
+
+set maxColorLevel as '2A9D44'
+set midColorLevel as '60D66E'
+set minColorLevel as '28D28C'
+
+set maxColorPower as 'D44D4D'
+set midColorPower as 'E67E22'
+set minColorPower as 'F39C12'
+
+set maxColorAlbum as 'E67A2D'
+set midColorAlbum as 'F39C12'
+set minColorAlbum as 'F1C40F'
+
+set maxColorRunes as 'D44D4D'
+set midColorRunes as 'E74C3C'
+set minColorRunes as 'E67E22'
+
+set maxColorPortal as '8E3A5A'
+set midColorPortal as '9B59B6'
+set minColorPortal as '9B59B6'
+
+set maxColorPet as '8E3A5A'
+set midColorPet as '9B59B6'
+set minColorPet as '9B59B6'
+
+set maxColorTotal as 'D44D4D'
+set midColorTotal as 'E67E22'
+set minColorTotal as 'F39C12'
+
+set maxColorAcademy as 'F39C12'
+set midColorAcademy as 'F1C40F'
+set minColorAcademy as 'F39C12'
+
+set maxColorGem Mine as 'F39C12'
+set midColorGem Mine as 'F1C40F'
+set minColorGem Mine as 'F39C12'
+
+set maxColorTreasury as 'F39C12'
+set midColorTreasury as 'F1C40F'
+set minColorTreasury as 'F39C12'
+
+set maxColorRank as 'F39C12'
+set midColorRank as 'F39C12'
+set minColorRank as 'F1C40F'
+
+set maxColorHonor as '4B8C40'
+set midColorHonor as '45B39D'
+set minColorHonor as '27AE60'
+
+
+#-------------------------------------------------------------------------------------------#
+#                                FOOTER (ROW) CONFIGURATION                                 #
+#-------------------------------------------------------------------------------------------#
+row Classes
+  alias <img src="https://i.ibb.co/SwhPPv9/920773599521034280.png" height="50"><div style="font-size: 15px;"><b>CLASSES</b></div>
+  table set class_rank as [7,4,3,6,9,8,2,1,5,10,11]
+  expr map(class_rank, `<span class="marginSpan"><font size="+3">{0}</font></span><img class="margin30" src="https://sftools.mar21.eu/res/class{1}.png" height="40" width="40">`(classes[this],this) )
+  expf '<style>.bold{font-weight: bold;}.marginSpan{margin: 5px;}.margin30{margin-right: 30px;}.marginDiv{margin-bottom: 30px; margin-top: 10px}</style><div class="marginDiv">' + join(this,'') + '</div>'
+  width @max
+  align left
+
+row Mount
+  alias <img src=" https://i.ibb.co/FqWbVcK/image.png" width="50"><div style="font-size: 15px;"><b>MOUNTS</b></div>
+  expr map(makesequence(4,1), `<span class="marginSpan"><font size="+3">{0}</font></span><img class="margin30" src="https://sftools.mar21.eu/res/mounts/mount_light_{1}.png" height="40" width="40">`(each(.this,Mount==.this),this))
+  expf '<style>.bold{font-weight: bold;}.marginSpan{margin: 5px;}.margin30{margin-right: 30px;}.marginDiv{margin-bottom: 30px; margin-top: 10px}</style><div class="marginDiv">'+ join(this,'')
+  align left
+
+row Avg base
+  alias <img src="https://i.ibb.co/QNNnphs/comm2.png" height="50"><div style="font-size: 15px;"><b>AVERAGE MAIN+CONST</b></div>
+  expr ${average(map(this,(Base + Base Constitution)))}
+  align left
+  expf '+' + fnumber(this)
+  difference off
+
+row XP
+  alias <img src="https://i.ibb.co/v1wC7hm/731513967016673320.png" width="50"><div style="font-size: 15px;"><b>GUILD XP GAINED</b></div>
+  expr each(this,difference(XP Total)) 
+  expf '+' + nnumber(this)
+  align left
+  difference off
+
+row GainedSummary
+  alias <img src="https://i.ibb.co/n1XwwSb/playa-Bm-Old.png" width="50"><div style="font-size: 15px;"><b> GUILD TOTAL STATS GAINED</b></div>
+  expr each(this,difference(Attribute + Constitution))
+  align left
+  expf '+' + nnumber(this)
+  difference off
+
+row GainedSummary
+  alias <img src="https://i.ibb.co/bdXyn8R/playarage.png" height="50"><div style="font-size: 15px;"><b> GUILD BASE STATS GAINED</b></div>
+  expr each(this,difference(Base + Base Constitution))
+  align left
+  expf '+' + nnumber(this)
+  difference off
+
+row Note
+  alias <img src="https://i.ibb.co/p43L4Nt/guide.png" height=50">
+  expr '<span class="Credits">Made by SymbuS</span>'
+  expf '<style>.bold{font-weight: bold;}.marginSpan{margin: 5px;}.margin30{margin-right: 30px;}.marginDiv{margin-bottom: 20px; margin-top: 10px}.officialText{font-size:24px; font-weight:bold;}</style><div class="marginDiv">' + this + '</div>'
+  align left
+
+row Joined
+  alias <img src="https://i.ibb.co/NdfvZPJN/yes.png" height="50"><div style="font-size: 15px;"><b> JOINED</b></div> 
+  expr join(joined, ', ')
+  width @max
+  align left
+
+row Left 
+  alias <img src="https://i.ibb.co/1JM6GbM1/playa-Kick.png" height="50"><div style="font-size: 15px;"><b> KICKED</b></div>
+  expr join(kicked, ', ')
+  width @max
+  align left
+
+#-------------------------------------------------------------------------------------------#
+#                              GENERAL SCRIPT CONFIGURATION                                 #
+#-------------------------------------------------------------------------------------------#
+
+#---------------------------------[GUILD LOGO AND MEMBER]-----------------------------------#
+left category
+header #
+  width 10
+  style font-size 15px
+  style border-right 2px solid rgb(255, 255, 255)
+
+#GUILD LOGO
+header Name
+  alias <img src="https://i.ibb.co/wW7kcKG/1456422982-preview-logo-square-300.png" height="100">
+  expf truncate(this, 20)
+  action show
+  style border-right 2px solid rgb(255, 255, 255)
+  width @normal
+
+
+#-----------------------------------[CHARECTER CATEGORY]------------------------------------#
+category Character
+alias <b>Character<b>
+
+#DISPLAYS THE CHARACTER'S CLASS
+header Class
+  alias <img src="https://i.ibb.co/SwhPPv9/920773599521034280.png" height="30"><div style="font-size: 15px; margin-top: 5px;"><b>CLASS</b></div>
+  width 80
+  expf format ( '<img src=" https://sftools.mar21.eu/res/class{0}.png" height="40" width="40">',this)
+
+#LEVEL OF GUILD MEMBERS 
+header Level 
+  alias <img src="https://i.ibb.co/x3JJ0Lh/crown.png" height="30"><div style="font-size: 15px; margin-top: 5px;"><b>LEVEL</b></div>
+  expc gradient({minLevel: minColorLevel, (minLevel+maxLevel)/2: midColorLevel, maxLevel: maxColorLevel }, this)
+  difference on
+  width 70
+  border both
+
+#OVERALL POWER OF CHARACTER
+
+
+#RANK OF GUILD MEMBERS (HALL OF FAME)
+header Rank
+  alias <img src="https://i.ibb.co/cxxh4tv/grail.png" height="30"><div style="font-size: 15px; margin-top: 5px;"><b>RANK</b></div>
+  width 70
+  expc gradient({minRank: minColorRank, (minRank+maxRank)/2: midColorRank, maxRank: maxColorRank }, this)
+  border both
+  difference off
+
+#EXP INCREASE OF GUILD MEMBERS
+#For this category to work you must have at least two scans taken, which you must compare with each other by going to your table and setting your selected scans above the table where the date and time of the scan is located.
+header XP
+  alias <img src="https://i.ibb.co/v1wC7hm/731513967016673320.png" width="49"><div style="font-size: 15px; margin-top: 5px;"><b>EXP UP</b></div> 
+  expc @gold
+  expr difference(XP Total)
+  expf '+' + nnumber(this)
+  #color below 100000000 d32f2f
+  #color above 4999999999 0288d1
+  style font-size 12px
+  border both
+  width 70
+  difference off
+
+
+
+#HONOR OF GUILD MEMBERS (HALL OF FAME)
+#header Honor
+  #alias <img src="https://i.ibb.co/1JDqw8w/Bez-nazwy-3.png" height="30"><div style="font-size: 15px; margin-top: 5px;"><b>HONOR</b></div>
+  #expc gradient({minHonor: minColorHonor, (minHonor+maxHonor)/2: midColorHonor, maxLevel: maxColorHonor }, this)
+  #width 70
+  #border both
+  #difference off
+
+#HONOR INCREASE OF GUILD MEMBERS
+#For this category to work you must have at least two scans taken, which you must compare with each other by going to your table and setting your selected scans above the table where the date and time of the scan is located.
+
+#header HonorGained
+  #alias <img src="https://i.ibb.co/gZgjy3F/Bez-nazwy-4.png" height="30"><div style="font-size: 15px; margin-top: 5px;"><b>GAINED</b></div>
+  #expr difference(Honor)
+  #width 80
+  #border both
+  #expc @gold
+  #difference off
+
+
+
+#PORTAL OF GUILD MEMBERS
+header Portal
+  alias <img src="https://i.ibb.co/37ZXpVG/Bez-nazwy-1.png"  width="30"><div style="font-size: 15px; margin-top: 5px;"><b>PORTAL</b></div>
+  width 70
+  expc @soft_purple
+  style border-right 2px solid rgb(255, 255, 255)
+  difference off
+
+
+#--------------------------------[STATISTICS CATEGORY]--------------------------------#
+category BaseStatistics
+alias <b>Base Statistics<b>
+border both
+
+#BASE ATTRIBUTE STATISTICS
+header Base
+  alias <img src="https://i.ibb.co/Rgr6bSr/Statistics.png" height="30"><div style="font-size: 15px; margin-top: 5px;"><b>MAIN</b></div>
+  expc @yellow 
+  width 70
+  difference on
+
+#BASE CONSTITUTION
+header Base Constitution
+  alias <img src="https://i.ibb.co/hM2wnfK/918184976963498005.png" height="30"><div style="font-size: 15px; margin-top: 5px;"><b>CONST</b></div>
+  expc @soft_yellow
+  width 70
+  difference on 
+
+#BASE ATTRIBUTE STATISTICS + BASE CONSTITUTION
+header Summary
+  alias <img src="https://i.ibb.co/bdXyn8R/playarage.png" height="30"><div style="font-size: 15px; margin-top: 5px;"><b>SUMMARY</b></div>
+  expr Base + Base Constitution
+  width 72
+  expc @orange 
+  border both
+  difference off
+
+header GainedBase
+  alias <img src="https://i.ibb.co/1RmDGgt/sf-emote-sunglasses.png" height="30"><div style="font-size: 15px; margin-top: 5px;"><b>GAINED</b></div>
+  expr difference(Base + Base Constitution)
+  width 70
+  expc @gold
+  difference off
+
+#RATIO OF BASE ATTRIBUTE STATISTICS AND BASE CONSTITUTION
+header Ratio
+  alias <img src="https://i.ibb.co/8MLNk23/sale.png" height="30"><div style="font-size: 15px; margin-top: 5px;"><b>RATIO</b></div>
+  expr round( 100 * Base/(Base + Base Constitution) ) 
+  expf format(`{0}/{1}`( this, round(100-this) ))
+  expc gradient( 'F1C40F', 'F39C12', max(0, (1 - abs(this - 55) / 20)))
+  width 70
+  style border-right 2px solid rgb(255, 255, 255)
+  difference off
+
+
+#--------------------------------[EQUIPMENT CATEGORY]--------------------------------#
+category Equipment
+alias <b>Equipment<b>
+border both
+
+#SUMMARY ITEMS STATISTICS
+header Items
+  alias <img src="https://i.ibb.co/gjm9yJH/SO11.png" height="30"><div style="font-size: 15px; margin-top: 5px;"><b>ITEMS</b></div>
+  expr Attribute Base Items + Constitution Base Items
+  expc gradient({minEquip: minColor, (minEquip+maxEquip)/2: midColor, maxEquip: maxColor }, this)
+  width 70
+  expc @yellow 
+
+#BLACKSMITH UPGRADES STATISTICS
+header Blacksmith #BLACKSMITH STATS (Attribute Upgrades + Constitution Upgrades)
+  alias <img src="https://i.ibb.co/tzSVQGM/arcane.png" height="30"><div style="font-size: 15px; margin-top: 5px;"><b>SMITH</b></div>
+  expr Attribute Upgrades + Constitution Upgrades
+  width 75
+  expc @soft_yellow
+
+#GEM BONUSES STATISTICS
+header Gems #GEM STATS (Attribute Gems + Constitution Gems)
+  alias <img src="https://i.ibb.co/NKQpFg6/869992570296610867-1.png" height="30"><div style="font-size: 15px; margin-top: 5px;"><b>GEMS</b></div>
+  expr Attribute Gems + Constitution Gems
+  width 70
+  expc @orange 
+  style border-right 2px solid rgb(255, 255, 255)
+
+#SUMMARY OF EQUIPMENT STATISTICS
+header Equipment Summary
+  alias <img src="https://i.ibb.co/zmCMSPm/playa-Bm-Old.png" height="30"><div style="font-size: 15px; margin-top: 5px;"><b>S‎UMMARY</b></div>
+  expr Attribute Equipment
+  expc @red
+  border both
+  width 80
+
+header Average Upgrades
+  alias <img src="https://i.ibb.co/Rgr6bSr/Statistics.png" height="30"><div style="font-size: 15px; margin-top: 5px;"><b>AVERAGE UPGRADES</b></div>
+  expr filter(Items, Item Type > 0); filter(~0, this.Class >= 2 && Item Type==1) ;  trunc( 10*( (each(~0, Item Upgrades)+each(~1, Item Upgrades)) /  (len(~0)+ len(~1) ) ))/10
+  expc @orange
+  width 80
+  style border-right 2px solid rgb(255, 255, 255)
+
+
+#--------------------------------[PETS CATEGORY]--------------------------------#
+category Pets
+alias <b>Pets<b>
+
+#AMOUNT OF PETS
+header Pets
+  alias <img src="https://i.ibb.co/ySbyyxg/fire15.png" height="30"><div style="font-size: 14px; margin-top: 5px;"><b>PETS</b></div>
+  expr Attribute Pet Bonus + Shadow
+  width 70
+  expc gradient({minPet: minColorPet, (minPet+maxPet)/2: midColorPet, maxPet: maxColorPet }, this)
+  difference off
+  border both
+
+#BONUS OF OWNED PETS
+header Pet
+  alias <img src="https://i.ibb.co/G04vhrD/ld-cat.png" height="30"><div style="font-size: 14px; margin-top: 5px;"><b>STATS</b></div>
+  expr Attribute Pet + Constitution Pet
+  width 70
+  expc gradient({minPet: minColorPet, (minPet+maxPet)/2: midColorPet, maxPet: maxColorPet }, this)
+  difference off
+  style border-right 2px solid rgb(255, 255, 255)
+
+
+#---------------------------[TOTAL STATISTICS CATEGORY]------------------------#
+category Total Statistics
+alias <b>Total Statistics</b><br><b>(Attribute + Constitution)</b>
+
+#TOTAL CHARACTER STATISTICS (Attribute + Constitution + Pets etc.)
+header Total
+  alias <img src="https://i.ibb.co/k54NFK7/playa-Berserker.png" height="30"><div style="font-size: 15px; margin-top: 5px;"><b>TOTAL</b></div>
+  expr Attribute + Constitution
+  expc gradient({minTotal: minColorTotal, (minTotal+maxTotal)/2: midColorTotal, maxTotal: maxColorTotal }, this)
+  width 100
+  difference off
+  border both
+
+#TOTAL STATS INCREASE OF GUILD MEMBERS
+#For this category to work you must have at least two scans taken, which you must compare with each other by going to your table and setting your selected scans above the table where the date and time of the scan is located.
+header Gained
+  alias <img src="https://i.ibb.co/n1XwwSb/playa-Bm-Old.png" height="30"><div style="font-size: 15px; margin-top: 5px;"><b>GAINED</b></div>
+  expr difference(Attribute + Constitution)
+  width 100
+  expc @gold
+  border both
+  difference off
+
+#RATIO OF TOTAL ATTRIBUTE STATISTICS AND TOTAL CONSTITUTION
+header RatioTotal
+  alias <img src="https://i.ibb.co/8MLNk23/sale.png" height="30"><div style="font-size: 15px; margin-top: 5px;"><b>RATIO</b></div>
+  expr round( 100 * Attribute/(Attribute + Constitution) ) 
+  expf format(`{0}/{1}`( this, round(100-this) ))
+  expc gradient( 'F1C40F', 'F39C12', max(0, (1 - abs(this - 55) / 20)))
+  width 70
+  difference off
+  style border-right 2px solid rgb(255, 255, 255)
+
+#----------------------------[GUILD DETAILS CATEGORY]-------------------------#
+category Guild
+alias <b>Guild details<b>
+
+#HALL OF KNIGHTS (HOK)
+header Knights
+  alias <img src="https://i.ibb.co/Pw7wJd5/869992570296610867.png" height="30"><div style="font-size: 15px; margin-top: 5px;"><b>HOK</b></div>
+  width 70
+  maximum on
+  expc gradient({minLevel: minColorLevel, (minLevel+maxLevel)/2: midColorLevel, maxLevel: maxColorLevel }, this)
+  border both
+
+
+#TIME WHEN THE PLAYER JOINED THE GUILD
+header Joined
+  alias <img src="https://i.ibb.co/NdfvZPJN/yes.png" width="30"><div style="font-size: 15px; margin-top: 5px;"><b>JOINED</b></div>
+  expr datetime(Guild Joined)
+  expc Guild Joined - @gc <= 86400000 ? @darkgreen : (Guild Joined - @gc <= 2592000000 ? @green : @lightgreen)
+  style border-right 2px solid rgb(255, 255, 255)
+  width 100
+
+
+#------------------------------[FORTRESS CATEGORY]----------------------------#
+category fortress
+alias <b>Fortress<b>
+
+#GEM MINE LEVEL
+header Gem Mine 
+  alias <img src="https://i.ibb.co/K5bynTp/Chromatic-gem.png" height="30"><div style="font-size: 14px; margin-top: 5px;"><b>MINE</b></div>
+  width 70
+  border right
+  # Tady je ta změna: pokud je hodnota menší než 10, bude červená, jinak použije tvůj barevný přechod
+  expc this < 10 ? @red : gradient({minGem Mine: minColorGem Mine, (minGem Mine+maxGem Mine)/2: midColorGem Mine, maxGem Mine: maxColorGem Mine }, this)
+  style border-right 2px solid rgb(255, 255, 255)
+
+#TREASURY LEVEL
+#header Treasury
+  # alias <img src="https://static-cdn.jtvnw.net/twitch-quests-assets/REWARD/47c0dba2-cba2-4e95-9275-7a90e5001e7b.png" width="30"><div style="font-size: 14px; margin-top: 5px;"><b>TREASURY</b></div>
+ # width 75
+  #border right
+  #expc gradient({minTreasury : minColorTreasury, (minTreasury+maxTreasury)/2: midColorTreasury, maxTreasury: maxColorTreasury }, this)
+
+#ACADEMY LEVEL
+#header Academy
+ # alias <img src="https://i.ibb.co/v1wC7hm/731513967016673320.png" height="30"><div style="font-size: 14px; margin-top: 5px;"><b>ACADEMY</b></div> 
+  #width 70
+  #border right
+  #expc gradient({minAcademy: minColorAcademy, (minAcademy+maxAcademy)/2: midColorAcademy, maxAcademy: maxColorAcademy }, this)
+  #style border-right 2px solid rgb(255, 255, 255)
+
+
+#---------------------------[POTIONS CATEGORY]---------------------------------#
+#Credits to Acclamator 
+set getPotionColor with T, S as [ 'FFFFFF', '2B56F1', 'E9C916', '35DE11', 'E113BB', 'D0241C', 'D1B777' ][T] + { 0 : '00', 10 : '66', 15 : 'B3', 25 : 'FF' }[S]
+set getPotionImg with T, S, L  as S == 0 ? 'X' : format( '<img src="https://raw.githubusercontent.com/HafisCZ/sf-tools/gh-pages/res/potions/potion_{0}_{1}.png" width="{2}" /> ', T, S, L * 30 ) #credits to Warkii
+set isOffstatPotion with T as T != player.Primary.Type && T < 4
+set ranks as [ 5, 1, 2, 3, 0, 6, 7, 4 ]  # [ 5, 2, 3, 4, 0, 6, 7, 1 ] #~~ Luck > Offstats
+# Rank code below, best not to change unless you know what it does xD
+set ranker with T as T; ( ~0 == player.Primary.Type ) ? 0 :  ranks[ ~0 + 2 * ( ~0 == 5 && ( Life Potion Index >= 0 ) ) ]
+set conRanker with R, S as R; S; sum(~0) / 2; ( ~0[~1] - ~0[ ( ~1 + 1 ) % 3 ] - ~0[ ( ~1 + 2 ) % 3] ) != 0 ? ( ~1 == Constitution Potion Index ? ~2 :  ~0[~1] ) : ( ~1 + 1 - Constitution Potion Index) % 3 + ~2 - 1
+set potPad as map( Potions, ranker(Type) ); map( [ 0, 1, 2 ], { "slot" : Potions[this], "rank" : Constitution Potion Index >=0 ? conRanker( ~0, this ): ~0[this] } ); sort( ~1, rank )
+
+define PotionSlot
+expf this.Size && !isOffstatPotion(this.Type) && ( this.Type != 5 || Luck < 8500 ) ? getPotionImg( this.Type, this.Size, 1 ) : getPotionImg( this.Type, this.Size, 0.8 )
+expc getPotionColor( this.Type, this.Size ) ; this.Size ? ( !isOffstatPotion( this.Type ) ? ( ( this.Type != 5 || Luck < 8500 ) ? ~0 : lingradient( 45, ~0 , 50, 'ffffff', 50, ~0, 80 ) ) : lingradient( 45, ~0, 50, 'eb605e', 50, ~0, 80 ) ) : ''
+order by this.Size ? ( this.Size + ( Luck < 8500) + this.Type * ( this.Type == player.Primary.Type ? 2000 : ( this.Type == 4 ? 1000 : 100 ) ) ) : -1
+width 60
+
+#CURRENT PLAYERS POTIONS
+#category Potions
+#alias <b>Potions<b>
+#loop i, g for [ [ 2, '<img src="https://i.ibb.co/PQgSZHh/rainbowpotion.png" height="40"><div style="font-size: 14px; margin-top: -5px;"><b>MAIN</b></div>' ], [ 1, '<img src="https://i.ibb.co/D9tVqQ0/552898225657348115.png" height="40"><div style="font-size: 14px; margin-top: -5px;"><b>CONST</b></div>' ], [ 0, '<img src="https://i.ibb.co/r23FqJr/552898223170256907.png" height="40"><div style="font-size: 14px; margin-top: -5px;"><b>WINGED</b></div>' ] ]
+#PotionSlot:header __g__
+#expr potPad[__i__].slot
+#end
+#style border-right 2px solid rgb(255, 255, 255)
+
+
+#--------------------------[ACTIVITY CATEGORY]---------------------------------#
+category Activity
+alias <b>Activity<b>
+difference off
+
+header Inactive Time
+  alias <img src="https://i.ibb.co/Ypp7KWK/unplugged.png" height="30"><div style="font-size: 14px; margin-top: 5px;"><b>LAST TIME IN GAME</b></div>
+  width 145
+  expf datetime(Last Active)
+  color above @21days darkred
+  color above @7days red
+  color above @3days darkorange
+  color above @1day orange
+  color above @12hours @soft_green
+  color default @green
+  style border-right 2px solid rgb(255, 255, 255)
+
+header Inactive Time
+  alias <img src="https://i.ibb.co/Ypp7KWK/unplugged.png" height="30"><div style="font-size: 14px; margin-top: 5px;"><b>TIME OFFLINE</b></div>
+  width 100
+  color above @3days darkred
+  color above @1day red
+  color above @12hours yellow
+  color default @green
